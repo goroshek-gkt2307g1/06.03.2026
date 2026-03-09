@@ -1,0 +1,27 @@
+﻿<Window x:Class="_06._03._2026.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Фабричный метод" Height="300" Width="400">
+
+	<Grid Margin="10">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+
+		<ComboBox x:Name="ColorComboBox" 
+                  Grid.Row="0" 
+                  Margin="5" 
+                  SelectionChanged="ColorComboBox_SelectionChanged"
+                  HorizontalAlignment="Left" 
+                  Width="120">
+			<ComboBoxItem Content="Красный"/>
+			<ComboBoxItem Content="Синий"/>
+			<ComboBoxItem Content="Зеленый"/>
+		</ComboBox>
+
+		<WrapPanel x:Name="FiguresPanel" 
+                   Grid.Row="1" 
+                   Margin="5"/>
+	</Grid>
+</Window>
