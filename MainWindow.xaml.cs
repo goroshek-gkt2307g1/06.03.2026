@@ -3,11 +3,17 @@ using System.Windows.Controls;
 
 namespace _06._03._2026
 {
+
+	public interface IFigureFactory
+	{
+		Circle CreateCircle();
+		Square CreateSquare();
+		Triangle CreateTriangle();
+	}
+
 	public partial class MainWindow : Window
 	{
-		private CircleCreator _circleCreator;
-		private SquareCreator _squareCreator;
-		private TriangleCreator _triangleCreator;
+		private IFigureFactory currentFactory;
 
 		public MainWindow()
 		{
@@ -25,21 +31,15 @@ namespace _06._03._2026
 			switch (colorName)
 			{
 				case "Красный":
-					_circleCreator = new RedCircleCreator();
-					_squareCreator = new RedSquareCreator();
-					_triangleCreator = new RedTriangleCreator();
+					currentFactory = new RedFactory();
 					break;
 
 				case "Синий":
-					_circleCreator = new BlueCircleCreator();
-					_squareCreator = new BlueSquareCreator();
-					_triangleCreator = new BlueTriangleCreator();
+					currentFactory = new BlueFactory();
 					break;
 
 				case "Зеленый":
-					_circleCreator = new GreenCircleCreator();
-					_squareCreator = new GreenSquareCreator();
-					_triangleCreator = new GreenTriangleCreator();
+					currentFactory = new GreenFactory();
 					break;
 
 				default:
@@ -52,14 +52,14 @@ namespace _06._03._2026
 
 		private void CreateAndShowFigures()
 		{
-			if (_circleCreator == null || _squareCreator == null || _triangleCreator == null)
+			if (currentFactory == null)
 				return;
 			else
 			{
 
-				Circle circle = _circleCreator.CreateCircle();
-				Square square = _squareCreator.CreateSquare();
-				Triangle triangle = _triangleCreator.CreateTriangle();
+				Circle circle = currentFactory.CreateCircle();
+				Square square = currentFactory.CreateSquare();
+				Triangle triangle = currentFactory.CreateTriangle();
 
 				UIElement circleElement = circle.CreateUIElement();
 				UIElement squareElement = square.CreateUIElement();
